@@ -1,0 +1,14 @@
+VITRA LEADS — VERCEL
+
+Leia VERCEL-LEIA-ME.md para configurar e publicar.
+O resultado dos testes e do deploy está em VERIFICACAO-VERCEL.md.
+
+Este ZIP contém a raiz completa do projeto. Coloque estes arquivos
+diretamente na raiz do repositório GitHub conectado à Vercel.
+Não use a configuração antiga de Container/Docker na Vercel.
+
+O build passou, mas o uso do painel ainda depende de conectar o Turso
+e definir VITRA_ADMIN_PASSWORD nas variáveis privadas do projeto.
+Não altere a chave de proteção já preparada em Production.
+
+Segredos e bancos pessoais não estão incluídos.

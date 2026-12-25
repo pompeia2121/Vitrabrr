@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+.local
+.server-data
+.desktop-build
+node_modules
+dist
+desktop
+tests
+*.zip
+*.exe
+*.sqlite*
+*.tar.gz
+encryption-key
