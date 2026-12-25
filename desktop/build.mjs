@@ -1,0 +1,25 @@
+// Cross-build from Linux using the official Node Windows runtime, MinGW and NSIS.
+import {execFileSync} from 'node:child_process';
+import {mkdir,rm,cp,readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {join,resolve} from 'node:path';
+const project=fileURLToPath(new URL('../',import.meta.url));
+const build=resolve(process.env.VITRA_WINDOWS_BUILD||join(project,'.desktop-build'));
+const deps=join(build,'deps','root','usr'),payload=join(build,'payload'),vendor=join(build,'vendor');
+const env={...process.env,PATH:join(deps,'bin')+':'+process.env.PATH,NSISDIR:join(deps,'share','nsis')};
+const run=(command,args,cwd=project)=>execFileSync(command,args,{cwd,env,stdio:'inherit'});
+const archive='node-v24.24.0-win-x64.zip';
+const expected='97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc';
+if(createHash('sha256').update(await readFile(join(vendor,archive))).digest('hex')!==expected)throw new Error('Official Node runtime checksum mismatch');
+run(process.execPath,['scripts/assemble.mjs']);
+run('x86_64-w64-mingw32-windres',['--preprocessor=x86_64-w64-mingw32-gcc-posix','--preprocessor-arg=-E','--preprocessor-arg=-xc','--preprocessor-arg=-DRC_INVOKED','app.rc','-O','coff','-o',join(build,'app-resource.o')],join(project,'desktop'));
+await rm(payload,{recursive:true,force:true});await mkdir(join(payload,'resources','desktop'),{recursive:true});
+run('x86_64-w64-mingw32-gcc-posix',['-municode','-mwindows','-O2','-s','-static','-static-libgcc','-Wall','-Wextra',join(project,'desktop','launcher.c'),join(build,'app-resource.o'),'-o',join(payload,'VitraLeads.exe'),'-lwinhttp','-lshell32','-lshlwapi','-lole32']);
+await cp(join(vendor,'node.exe'),join(payload,'node.exe'));await cp(join(vendor,'LICENSE'),join(payload,'LICENSE-Node.txt'));
+for(const name of ['worker','drizzle'])await cp(join(project,name),join(payload,'resources',name),{recursive:true});
+await cp(join(project,'desktop','server.mjs'),join(payload,'resources','desktop','server.mjs'));
+await writeFile(join(payload,'resources','package.json'),JSON.stringify({name:'vitra-leads-desktop',version:'1.0.0',private:true,type:'module'}));
+const output=join(build,'Instalar-Vitra-Leads-Windows.exe');
+run('makensis',['-V2','-DPAYLOAD_DIR='+payload,'-DAPP_ICON='+join(project,'desktop','app.ico'),'-DOUTPUT_FILE='+output,join(project,'desktop','installer.nsi')]);
+console.log(output);

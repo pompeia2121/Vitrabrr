@@ -1,0 +1,10 @@
+import {execFileSync} from 'node:child_process';
+import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+const root=new URL('../',import.meta.url);
+execFileSync(process.execPath,[fileURLToPath(new URL('scripts/assemble.mjs',root))],{cwd:fileURLToPath(root),stdio:'inherit'});
+const names=(await readdir(new URL('drizzle/',root))).filter(name=>name.endsWith('.sql')).sort();
+const migrations=await Promise.all(names.map(async name=>({name,sql:await readFile(new URL('drizzle/'+name,root),'utf8')})));
+await mkdir(new URL('hosting/vercel/',root),{recursive:true});await writeFile(new URL('hosting/vercel/migrations.json',root),JSON.stringify(migrations));
+await mkdir(new URL('public/',root),{recursive:true});await writeFile(new URL('public/.gitkeep',root),'');
+console.log('Build Vercel concluído: função Node.js e migrações prontas.');
