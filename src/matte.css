@@ -5,8 +5,8 @@ html:root .icon-face{opacity:.94}
 :where(.category-card-icon,.stat-icon,.empty-icon,.lead-contact-icon,.login-symbol,.float-note>span,.demo-channels>span,.feature-detail-icon){background:#2a3341;border:1px solid #46516455;box-shadow:0 2px 5px #0002;color:#a6b9d5}
 :where(.category-card-icon,.stat-icon,.empty-icon,.lead-contact-icon,.login-symbol,.float-note>span,.demo-channels>span):before{display:none}
 .category-card:hover .category-card-icon{transform:translateY(-1px);box-shadow:0 2px 5px #0002}
-.category-card.selected .category-card-icon{background:#35445a;border-color:#7896bb50;box-shadow:none;color:#b6cbea}
+.category-card.selected .category-card-icon{background:#484848;border-color:#ffda0050;box-shadow:none;color:#f3df80}
 .category-card-icon>.prospecta-icon,.stat-icon>.prospecta-icon,.empty-icon>.prospecta-icon,.lead-contact-icon>.prospecta-icon,.login-symbol .prospecta-icon,.float-note .prospecta-icon{filter:none}
 .channel,.channel:hover:not(.unavailable){box-shadow:none}.login-symbol{transform:none}.wordmark img,.brand .brand-icon{box-shadow:0 2px 5px #0002}
-.map-pin{background:#82a6d6;border-color:#9ab7dc;box-shadow:-2px 3px 0 #304c76,0 5px 10px #0002}.map-pin.second,.map-pin.third{background:#344f75;border-color:#5a7395;box-shadow:-2px 3px 0 #172940,0 5px 10px #0002}.map-pin .prospecta-icon{--icon-gleam:currentColor;filter:none}
+.map-pin{background:#ffda00;border-color:#ffda00;box-shadow:-2px 3px 0 #535353,0 5px 10px #0002}.map-pin.second,.map-pin.third{background:#545454;border-color:#787878;box-shadow:-2px 3px 0 #2c2c2c,0 5px 10px #0002}.map-pin .prospecta-icon{--icon-gleam:currentColor;filter:none}
 html[data-theme=light] :where(.login-symbol,.float-note>span,.demo-channels>span,.feature-detail-icon){background:#e6edf7;border-color:#cdd8e8;box-shadow:0 2px 4px #284b7810;color:#567fae}
